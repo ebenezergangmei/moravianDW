@@ -259,6 +259,7 @@
     }
     entry = document.createElement("div");
     entry.className = "entry";
+    entry.setAttribute("data-reading-date", formatDate(currentDate));
     for (i = 0; i < record.lines.length; i++) {
       line = document.createElement("div");
       line.className = "txt-line";

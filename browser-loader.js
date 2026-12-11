@@ -101,6 +101,47 @@
     };
   }
 
+
+  /* Share helpers are kept in the ES5 loader so both modern and legacy
+     app modes expose the same sharing buttons. */
+  function shareText(title, text, url) {
+    var payload = { title: title, text: text, url: url };
+    if (navigator.share) {
+      navigator.share(payload).catch(function (error) {
+        if (error && error.name !== "AbortError") {
+          window.open("https://wa.me/?text=" + encodeURIComponent(text + "\\n" + url), "_blank");
+        }
+      });
+      return;
+    }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + "\\n" + url), "_blank");
+  }
+
+  window.shareMoravianApp = function () {
+    var url = "https://ebenezergangmei.github.io/moravianDW/";
+    var text = "Read the Moravian Daily Watchwords in multiple languages.";
+    shareText("Moravian Daily Watchwords", text, url);
+  };
+
+  window.shareDailyWatchword = function () {
+    var content = document.getElementById("watchwordContent");
+    var entry = content ? content.getElementsByClassName("entry")[0] : null;
+    var language = document.getElementById("language");
+    var lang = language && language.value ? language.value : "Daily Watchword";
+    var date = entry ? entry.getAttribute("data-reading-date") : "";
+    var reading = entry ? (entry.innerText || entry.textContent || "") : "";
+    var url = "https://ebenezergangmei.github.io/moravianDW/";
+    if (!reading.replace(/\\s/g, "")) {
+      window.alert("Please wait until the Daily Watchword has loaded, then try sharing again.");
+      return;
+    }
+    var text = "Moravian Daily Watchwords" +
+      (date ? "\\n" + date : "") +
+      "\\nLanguage: " + lang + "\\n\\n" + reading +
+      "\\n\\nRead more: " + url;
+    shareText("Today's Moravian Daily Watchword", text, url);
+  };
+
   if (supportsModernApp()) addScript("app.js");
   else { addLegacyStyles(); addScript("legacy-app.js"); }
 }());

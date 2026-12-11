@@ -611,6 +611,7 @@ function renderCurrentRecord() {
     document.createElement("div");
 
   entry.className = "entry";
+  entry.setAttribute("data-reading-date", formatDate(currentDate));
 
   record.lines.forEach(line => {
     const lineEl =
