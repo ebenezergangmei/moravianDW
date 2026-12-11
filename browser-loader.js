@@ -71,7 +71,27 @@
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4 || requestNumber !== infoRequestNumber) return;
       if ((xhr.status >= 200 && xhr.status < 300) || xhr.status === 0) {
-        content.textContent = xhr.responseText;
+        /* Render the first non-empty line as a heading and keep a precise 12px gap. */
+        var lines = xhr.responseText.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+        var heading = "";
+        var bodyText;
+        var headingNode;
+        var bodyNode;
+        while (lines.length && !lines[0].replace(/\s/g, "")) lines.shift();
+        if (lines.length) heading = lines.shift().replace(/^\s+|\s+$/g, "");
+        while (lines.length && !lines[0].replace(/\s/g, "")) lines.shift();
+        bodyText = lines.join("\n").replace(/\s+$/, "");
+        content.innerHTML = "";
+        if (heading) {
+          headingNode = document.createElement("div");
+          headingNode.className = "info-popup-heading";
+          headingNode.textContent = heading;
+          content.appendChild(headingNode);
+        }
+        bodyNode = document.createElement("div");
+        bodyNode.className = "info-popup-body";
+        bodyNode.textContent = bodyText;
+        content.appendChild(bodyNode);
       } else {
         content.textContent = "Unable to load " + file + ". Please check that this file exists in the info folder.";
       }
@@ -100,56 +120,6 @@
       if (event.target === popup) window.closeInfo();
     };
   }
-
-
-  /* Share helpers are kept in the ES5 loader so both modern and legacy
-     app modes expose the same sharing buttons. */
-  function shareText(title, text, url) {
-    var payload = { title: title, text: text };
-    if (url) {
-      payload.url = url;
-    }
-    if (navigator.share) {
-      navigator.share(payload).catch(function (error) {
-        if (error && error.name !== "AbortError") {
-          var fallbackText = url ? text + "\n" + url : text;
-          window.open("https://wa.me/?text=" + encodeURIComponent(fallbackText), "_blank");
-        }
-      });
-      return;
-    }
-    var fallback = url ? text + "\n" + url : text;
-    window.open("https://wa.me/?text=" + encodeURIComponent(fallback), "_blank");
-  }
-
-  window.shareMoravianApp = function () {
-    var url = "https://ebenezergangmei.github.io/moravianDW/";
-    var text = "Read the Moravian Daily Watchwords in multiple languages.";
-    shareText("Moravian Daily Watchwords", text, url);
-  };
-
-  window.shareDailyWatchword = function () {
-    var content = document.getElementById("watchwordContent");
-    var entry = content ? content.getElementsByClassName("entry")[0] : null;
-    var reading = "";
-    var lines;
-    var i;
-    if (entry) {
-      lines = entry.getElementsByClassName("txt-line");
-      for (i = 0; i < lines.length; i++) {
-        var line = (lines[i].innerText || lines[i].textContent || "").trim();
-        if (line) reading += (reading ? "\n\n" : "") + line;
-      }
-      if (!reading) reading = (entry.innerText || entry.textContent || "").trim();
-    }
-    if (!reading) {
-      window.alert("Please wait until the Daily Watchword has loaded, then try sharing again.");
-      return;
-    }
-    /* Share only the formatted Daily Text. No heading, language label,
-       website link, or URL preview is added. */
-    shareText("Moravian Daily Watchword", reading);
-  };
 
   if (supportsModernApp()) addScript("app.js");
   else { addLegacyStyles(); addScript("legacy-app.js"); }

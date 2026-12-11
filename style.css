@@ -894,3 +894,11 @@ button:disabled {
   .info-popup-tabs button { padding: 7px 2px; font-size: 10px; }
   .info-close { top: 7px; right: 7px; width: 28px; height: 28px; }
 }
+
+
+/* Tight information popup spacing: 12px between border, heading and body. */
+.info-popup-box { padding: 12px !important; }
+.info-popup-tabs { margin-bottom: 12px !important; }
+#infoPopupContent { margin: 0 !important; padding: 0 !important; }
+.info-popup-heading { margin: 0 0 12px 0 !important; padding: 0 !important; line-height: 1.35; }
+.info-popup-body { margin: 0 !important; padding: 0 !important; white-space: pre-wrap; line-height: 1.45; }
