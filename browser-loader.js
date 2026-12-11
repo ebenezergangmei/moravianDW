@@ -39,7 +39,7 @@
   window.openInfo = function (type) {
     var popup = document.getElementById("infoPopup");
     var content = document.getElementById("infoPopupContent");
-    var file = type === "history" ? "info/history.txt" : "info/watchwords.txt";
+    var file = type === "history" ? "info/history.txt" : (type === "acknowledgement" ? "info/acknowledgement.txt" : "info/watchwords.txt");
     if (!popup || !content) return;
 
     popup.hidden = false;
