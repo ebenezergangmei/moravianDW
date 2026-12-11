@@ -902,3 +902,47 @@ button:disabled {
 #infoPopupContent { margin: 0 !important; padding: 0 !important; }
 .info-popup-heading { margin: 0 0 12px 0 !important; padding: 0 !important; line-height: 1.35; }
 .info-popup-body { margin: 0 !important; padding: 0 !important; white-space: pre-wrap; line-height: 1.45; }
+
+
+/* Final information-popup spacing fix: remove float-clearing and reserved header space. */
+.info-popup-box {
+  padding: 12px !important;
+}
+.info-popup-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 0 38px 12px 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+.info-popup-tabs button {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+.info-close {
+  position: absolute !important;
+  top: 9px !important;
+  right: 9px !important;
+  float: none !important;
+  margin: 0 !important;
+}
+#infoPopupContent {
+  clear: none !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+.info-popup-heading {
+  display: block !important;
+  margin: 0 0 12px 0 !important;
+  padding: 0 !important;
+}
+.info-popup-body {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}

@@ -1,6 +1,6 @@
 // Moravian Daily Watchwords - offline service worker
 // Bump CACHE_NAME whenever app files change.
-const CACHE_NAME = "moravian-watchword-pwa-v8";
+const CACHE_NAME = "moravian-watchword-pwa-v9";
 
 const APP_SHELL = [
   "./",
