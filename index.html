@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,15 +9,20 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
   <title>Moravian Daily Watchwords</title>
+
   <meta name="apple-mobile-web-app-title" content="Watchwords">
+
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header class="site-header">
+
   <h1>Moravian Daily Watchwords</h1>
 
   <img src="icons/icon-192.png"
@@ -24,160 +30,257 @@
        class="header-logo">
 
   <p class="header-tagline">Multilingual Daily Texts</p>
+
 </header>
 
-  <main class="container">
-    <section class="controls-card">
+<main class="container">
 
-      <div class="info-links">
-        <button type="button" onclick="openInfo('history')">
-          History
-        </button>
+  <section class="controls-card">
 
-        <button type="button" onclick="openInfo('watchwords')">
-          Watchword
-        </button>
+    <div class="info-links">
+
+      <button type="button" onclick="openInfo('history')">
+        History
+      </button>
+
+      <button type="button" onclick="openInfo('watchwords')">
+        Watchword
+      </button>
+
+    </div>
+
+    <div class="selectors">
+
+      <div class="selector-group">
+        <label for="language">Language</label>
+
+        <select id="language">
+          <option value="">Loading...</option>
+        </select>
       </div>
 
-      <div class="selectors">
-        <div class="selector-group">
-          <label for="language">Language</label>
-          <select id="language">
-            <option value="">Loading...</option>
-          </select>
-        </div>
+      <div class="selector-group">
+        <label for="year">Year</label>
 
-        <div class="selector-group">
-          <label for="year">Year</label>
-          <select id="year">
-            <option value="">Loading...</option>
-          </select>
-        </div>
+        <select id="year">
+          <option value="">Loading...</option>
+        </select>
       </div>
 
-      <div class="navigation">
-        <button id="previousBtn" type="button">← Previous</button>
-        <button id="todayBtn" type="button" class="today-button">Today</button>
-        <button id="nextBtn" type="button">Next →</button>
-      </div>
+    </div>
 
-      <div class="reading-tools">
-        <div class="calendar-wrap">
-          <button id="calendarBtn" type="button" class="calendar-button" aria-expanded="false">
-            📅 Calendar
-          </button>
+    <div class="navigation">
 
-          <div id="calendarPanel" class="calendar-panel" hidden>
-            <div class="calendar-panel-top">
-              <button id="calendarPrevMonth" type="button" aria-label="Previous month">‹</button>
-              <strong id="calendarMonthTitle">Month</strong>
-              <button id="calendarNextMonth" type="button" aria-label="Next month">›</button>
-            </div>
+      <button id="previousBtn" type="button">
+        ← Previous
+      </button>
 
-            <div class="calendar-weekdays">
-              <span>Sun</span>
-              <span>Mon</span>
-              <span>Tue</span>
-              <span>Wed</span>
-              <span>Thu</span>
-              <span>Fri</span>
-              <span>Sat</span>
-            </div>
+      <button id="todayBtn" type="button" class="today-button">
+        Today
+      </button>
 
-            <div id="calendarDays" class="calendar-days"></div>
+      <button id="nextBtn" type="button">
+        Next →
+      </button>
 
-            <div class="calendar-panel-bottom">
-              <button id="calendarTodayBtn" type="button">Go to Today</button>
-            </div>
-          </div>
-        </div>
+    </div>
 
-        <div class="font-controls">
-          <button id="fontDownBtn" type="button" aria-label="Decrease font size">−</button>
-          <span id="fontSizeLabel">100%</span>
-          <button id="fontUpBtn" type="button" aria-label="Increase font size">+</button>
-        </div>
-      </div>
+    <div class="reading-tools">
 
-      <div class="offline-controls">
-       <button id="installBtn" type="button" class="install-button">📲 Install App</button>
-       <button id="offlineBtn" type="button" class="install-button">⬇ Download for Offline</button>
-      </div>
-
-      <div id="offlineStatus" class="status"></div>
-      <div id="installHelp" class="status" hidden></div>
-
-      <div id="status" class="status">Loading Watchword files...</div>
-    </section>
-
-    <!-- History / Watchword popup -->
-    <div id="infoPopup" class="info-popup" hidden>
-      <div class="info-popup-box">
+      <div class="calendar-wrap">
 
         <button
+          id="calendarBtn"
           type="button"
-          class="info-close"
-          onclick="closeInfo()"
-          aria-label="Close"
-        >×</button>
+          class="calendar-button"
+          aria-expanded="false">
 
-        <div id="infoPopupContent">Loading...</div>
+          📅 Calendar
+
+        </button>
+
+        <div id="calendarPanel" class="calendar-panel" hidden>
+
+          <div class="calendar-panel-top">
+
+            <button
+              id="calendarPrevMonth"
+              type="button"
+              aria-label="Previous month">
+
+              ‹
+
+            </button>
+
+            <strong id="calendarMonthTitle">Month</strong>
+
+            <button
+              id="calendarNextMonth"
+              type="button"
+              aria-label="Next month">
+
+              ›
+
+            </button>
+
+          </div>
+
+          <div class="calendar-weekdays">
+
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+
+          </div>
+
+          <div id="calendarDays" class="calendar-days"></div>
+
+          <div class="calendar-panel-bottom">
+
+            <button id="calendarTodayBtn" type="button">
+              Go to Today
+            </button>
+
+          </div>
+
+        </div>
 
       </div>
+
+      <div class="font-controls">
+
+        <button
+          id="fontDownBtn"
+          type="button"
+          aria-label="Decrease font size">
+
+          −
+
+        </button>
+
+        <span id="fontSizeLabel">100%</span>
+
+        <button
+          id="fontUpBtn"
+          type="button"
+          aria-label="Increase font size">
+
+          +
+
+        </button>
+
+      </div>
+
     </div>
 
-    <section id="watchwordContent" class="watchword-content"></section>
-  </main>
+    <div class="offline-controls">
 
-  <footer class="site-footer">
-    <div class="footer-motto">“In essentials unity, in non-essentials liberty, in all things charity”</div>
-    <div class="footer-links">
-      <a href="https://moraviandw.blogspot.com/" target="_blank" rel="noopener noreferrer">WebApps</a>
-      <span>|</span>
-      <a href="https://dailywatchwords.wordpress.com/" target="_blank" rel="noopener noreferrer">Watchwords</a>
+      <button
+        id="installBtn"
+        type="button"
+        class="install-button">
+
+        📲 Install App
+
+      </button>
+
+      <button
+        id="offlineBtn"
+        type="button"
+        class="install-button">
+
+        ⬇ Download for Offline
+
+      </button>
+
     </div>
-    <div class="footer-copy">©2026 Moravian Church.</div>
-  </footer>
 
-  <script src="app.js"></script>
+    <div id="offlineStatus" class="status"></div>
 
-  <script>
-    async function openInfo(type) {
-      const popup = document.getElementById("infoPopup");
-      const content = document.getElementById("infoPopupContent");
+    <div id="installHelp" class="status" hidden></div>
 
-      const file =
-        type === "history"
-          ? "info/history.txt"
-          : "info/watchwords.txt";
+    <div id="status" class="status">
+      Loading Watchword files...
+    </div>
 
-      popup.hidden = false;
-      content.textContent = "Loading...";
+  </section>
 
-      try {
-        const response = await fetch(file);
+  <!-- History / Watchword popup -->
 
-        if (!response.ok) {
-          throw new Error("Could not load information.");
-        }
+  <div id="infoPopup" class="info-popup" hidden>
 
-        content.textContent = await response.text();
+    <div class="info-popup-box">
 
-      } catch (error) {
-        content.textContent = "Unable to load this information.";
-      }
-    }
+      <button
+        type="button"
+        class="info-close"
+        onclick="closeInfo()"
+        aria-label="Close">
 
-    function closeInfo() {
-      document.getElementById("infoPopup").hidden = true;
-    }
+        ×
 
-    document.getElementById("infoPopup").addEventListener("click", function(event) {
-      if (event.target === this) {
-        closeInfo();
-      }
-    });
-  </script>
+      </button>
+
+      <div id="infoPopupContent">
+        Loading...
+      </div>
+
+    </div>
+
+  </div>
+
+  <section
+    id="watchwordContent"
+    class="watchword-content">
+  </section>
+
+</main>
+
+<footer class="site-footer">
+
+  <div class="footer-motto">
+    “In essentials unity, in non-essentials liberty, in all things charity”
+  </div>
+
+  <div class="footer-links">
+
+    <a
+      href="https://moraviandw.blogspot.com/"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      WebApps
+
+    </a>
+
+    <span>|</span>
+
+    <a
+      href="https://dailywatchwords.wordpress.com/"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      Watchwords
+
+    </a>
+
+  </div>
+
+  <div class="footer-copy">
+    ©2026 Moravian Church.
+  </div>
+
+</footer>
+
+<!-- Browser compatibility selector.
+     Modern browsers load the original app.js.
+     Older browsers load legacy-app.js and legacy-style.css. -->
+
+<script src="browser-loader.js"></script>
 
 </body>
 </html>
