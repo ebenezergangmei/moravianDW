@@ -30,15 +30,15 @@
     <section class="controls-card">
 
       <div class="info-links">
-        <button type="button" onclick="openInfo('history')">
+        <button type="button" class="info-tab" data-info-tab="history" onclick="openInfo('history')">
           History
         </button>
 
-        <button type="button" onclick="openInfo('watchwords')">
+        <button type="button" class="info-tab" data-info-tab="watchwords" onclick="openInfo('watchwords')">
           Watchword
         </button>
 
-        <button type="button" onclick="openInfo('acknowledgement')">
+        <button type="button" class="info-tab" data-info-tab="acknowledgement" onclick="openInfo('acknowledgement')">
           Acknowledgement
         </button>
       </div>
@@ -119,9 +119,9 @@
       <div class="info-popup-box">
 
         <div class="info-popup-tabs">
-          <button type="button" onclick="openInfo('history')">History</button>
-          <button type="button" onclick="openInfo('watchwords')">Watchword</button>
-          <button type="button" onclick="openInfo('acknowledgement')">Acknowledgement</button>
+          <button type="button" class="info-tab" data-info-tab="history" onclick="openInfo('history')">History</button>
+          <button type="button" class="info-tab" data-info-tab="watchwords" onclick="openInfo('watchwords')">Watchword</button>
+          <button type="button" class="info-tab" data-info-tab="acknowledgement" onclick="openInfo('acknowledgement')">Acknowledgement</button>
         </div>
 
         <button

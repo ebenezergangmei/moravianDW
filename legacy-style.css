@@ -101,3 +101,6 @@
 }
 .info-close { position: absolute; top: 10px; right: 10px; float: none; }
 #infoPopupContent { white-space: pre-wrap; word-wrap: break-word; }
+
+/* Selected information tab */
+.info-tab.active { background: #244b3a; color: #fff; font-weight: bold; }

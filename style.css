@@ -842,3 +842,11 @@ button:disabled {
     box-shadow: 0 0 0 10px rgba(18, 24, 38, 0);
   }
 }
+
+
+/* Information popup tabs */
+.info-popup-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 42px 14px 0; }
+.info-popup-tabs button { padding: 8px 10px; font-size: 13px; }
+
+/* Selected information tab */
+.info-tab.active { background: #244b3a; color: #fff; font-weight: bold; }
