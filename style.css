@@ -852,62 +852,45 @@ button:disabled {
 .info-tab.active { background: #244b3a; color: #fff; font-weight: bold; }
 
 
-/* =========================
-   SHARE BUTTONS
-   ========================= */
-
-.share-buttons {
-  width: 100%;
-  max-width: 460px;
-  margin: 0 auto 18px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+/* Compact information popup: keep all three tabs on one row. */
+.info-popup-box {
+  position: relative;
+  padding: 14px 14px 18px;
 }
-
-.share-button {
-  width: 100%;
+.info-popup-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  margin: 0 38px 10px 0;
+  width: auto;
+}
+.info-popup-tabs button {
+  flex: 1 1 0;
   min-width: 0;
-  min-height: 42px;
-  padding: 8px 10px;
-  border-radius: 9px;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
   white-space: nowrap;
+  margin: 0;
+  padding: 7px 4px;
+  font-size: clamp(10px, 3.2vw, 13px);
+  line-height: 1.2;
 }
-
-.share-app {
-  background: #168849;
-  border-color: #168849;
+.info-close {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  float: none;
+  z-index: 2;
+  margin: 0;
 }
-
-.share-daily {
-  background: #202938;
-  border-color: #202938;
+#infoPopupContent {
+  clear: both;
+  margin-top: 0;
+  padding-top: 0;
 }
-
-@media (max-width: 700px) {
-  .share-buttons {
-    max-width: 420px;
-    gap: 7px;
-    margin-bottom: 14px;
-  }
-
-  .share-button {
-    min-height: 36px;
-    padding: 7px 5px;
-    border-radius: 7px;
-    font-size: 11px;
-  }
-}
-
-@media (max-width: 340px) {
-  .share-buttons {
-    gap: 5px;
-  }
-
-  .share-button {
-    font-size: 10px;
-  }
+@media (max-width: 360px) {
+  .info-popup { padding: 8px; }
+  .info-popup-box { width: 96vw; padding: 12px 10px 15px; }
+  .info-popup-tabs { gap: 3px; margin-right: 34px; }
+  .info-popup-tabs button { padding: 7px 2px; font-size: 10px; }
+  .info-close { top: 7px; right: 7px; width: 28px; height: 28px; }
 }
