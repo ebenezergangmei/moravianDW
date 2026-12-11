@@ -148,3 +148,62 @@
   margin: 0 !important;
   padding: 0 !important;
 }
+
+
+/* v10: deterministic compact popup layout. Stack tabs and content directly;
+   avoid inherited floats, margins, min-heights or vertical distribution. */
+.info-popup-box {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  row-gap: 12px !important;
+  padding: 12px !important;
+  min-height: 0 !important;
+}
+.info-popup-tabs {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 5px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+.info-popup-tabs button {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+#infoPopupContent {
+  display: block !important;
+  flex: 0 0 auto !important;
+  align-self: stretch !important;
+  clear: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+#infoPopupContent > .info-popup-heading {
+  display: block !important;
+  margin: 0 0 12px 0 !important;
+  padding: 0 !important;
+  line-height: 1.35 !important;
+}
+#infoPopupContent > .info-popup-body {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.45 !important;
+}
+.info-close {
+  position: absolute !important;
+  top: 9px !important;
+  right: 9px !important;
+  float: none !important;
+  margin: 0 !important;
+}
