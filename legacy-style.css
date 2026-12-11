@@ -1,0 +1,68 @@
+/* Compatibility overrides for older Safari and older browser engines.
+   Loaded only when browser-loader.js selects legacy-app.js. */
+.site-header h1 { font-size: 32px; }
+.container { width: 100%; }
+.info-popup-box { width: 92%; max-height: 75%; }
+.selectors {
+  display: block;
+  overflow: hidden;
+}
+.selector-group {
+  display: inline-block;
+  vertical-align: top;
+  width: 48%;
+}
+.navigation {
+  display: block;
+  overflow: hidden;
+}
+.navigation button {
+  display: inline-block;
+  vertical-align: top;
+  width: 32%;
+}
+.reading-tools {
+  display: block;
+  text-align: center;
+}
+.calendar-wrap, .font-controls {
+  display: inline-block;
+  vertical-align: top;
+}
+.calendar-days {
+  display: block;
+  overflow: hidden;
+}
+.calendar-weekdays {
+  display: block;
+  overflow: hidden;
+}
+.calendar-weekdays span {
+  display: inline-block;
+  width: 13.7%;
+  text-align: center;
+}
+.calendar-days button, .calendar-days .empty {
+  display: inline-block;
+  vertical-align: top;
+  width: 13.7%;
+  margin: 1px 0;
+}
+.txt-line {
+  font-size: 18px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.info-close {
+  position: relative;
+}
+@media screen and (max-width: 700px) {
+  .site-header h1 { font-size: 20px; }
+  .txt-line { font-size: 16px; }
+  .selectors .selector-group { width: 48%; }
+  .navigation button { width: 32%; }
+  .calendar-panel { width: 290px; }
+}
+@media screen and (max-width: 380px) {
+  .site-header h1 { font-size: 18px; }
+}
