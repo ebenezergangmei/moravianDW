@@ -9,3 +9,8 @@ Multilingual Moravian Daily Watchwords for Blogspot.com (moraviandw.blogspot.com
 - When you change any app file, bump CACHE_NAME in service-worker.js and OFFLINE_CACHE in app.js.
 - When you add a new TXT file, add it to data/files.json.
 
+#2. for Customization:
+
+- Please edit the Json file in data and add the File name
+- add the text file in data folder and check the sample of the data
+- you are done....Hurray!!!!
