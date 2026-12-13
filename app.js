@@ -721,15 +721,26 @@ function todayInYear(year) {
   return c;
 }
 
-function goToday() {
+async function goToday() {
+  const actualToday = new Date();
+  const actualYear = actualToday.getFullYear();
+
+  // Return to the real current date, switching the year/file when available.
+  if (findFile(selectedLanguage, actualYear)) {
+    selectedYear = actualYear;
+    yearSelect.value = String(actualYear);
+    localStorage.setItem(STORAGE_YEAR, String(actualYear));
+    currentDate = new Date(actualYear, actualToday.getMonth(), actualToday.getDate());
+    calendarYear = actualYear;
+    calendarMonth = actualToday.getMonth();
+    await loadSelectedFile();
+    return;
+  }
+
+  // If this language has no file for the current year, stay within its selected year.
   currentDate = todayInYear(selectedYear);
-
-  calendarYear =
-    selectedYear;
-
-  calendarMonth =
-    currentDate.getMonth();
-
+  calendarYear = selectedYear;
+  calendarMonth = currentDate.getMonth();
   renderCurrentRecord();
   renderCalendar();
   updateNavigationButtons();
@@ -939,19 +950,8 @@ function nextCalendarMonth() {
   renderCalendar();
 }
 
-function calendarGoToday() {
-  currentDate = todayInYear(selectedYear);
-
-  calendarYear =
-    selectedYear;
-
-  calendarMonth =
-    currentDate.getMonth();
-
-  renderCurrentRecord();
-  renderCalendar();
-  updateNavigationButtons();
-
+async function calendarGoToday() {
+  await goToday();
   closeCalendar();
 }
 

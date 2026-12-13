@@ -44,7 +44,44 @@
 
   /* Each selection loads exactly one matching file into the shared popup. */
   window.openInfo = function (type) {
-    var popup = document.getElementById("infoPopup");
+  
+  /* Sharing helpers available in both modern and legacy app modes. */
+  window.shareMoravianApp = function () {
+    var url = "https://ebenezergangmei.github.io/moravianDW/";
+    var payload = { title: "Moravian Daily Watchwords", text: "Read the Moravian Daily Watchwords.", url: url };
+    if (navigator.share) {
+      navigator.share(payload).catch(function () {});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(payload.text + "\n" + url), "_blank");
+    }
+  };
+
+  window.shareDailyWatchword = function () {
+    var entry = document.querySelector("#watchwordContent .entry");
+    if (!entry) {
+      window.alert("The Daily Text is not ready to share yet.");
+      return;
+    }
+    var lines = entry.querySelectorAll(".txt-line");
+    var parts = [];
+    var i;
+    for (i = 0; i < lines.length; i++) {
+      var line = (lines[i].textContent || "").replace(/^\s+|\s+$/g, "");
+      if (line) parts.push(line);
+    }
+    var message = parts.join("\n\n");
+    if (!message) {
+      window.alert("The Daily Text is not ready to share yet.");
+      return;
+    }
+    if (navigator.share) {
+      navigator.share({ title: "Moravian Daily Watchwords", text: message }).catch(function () {});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
+    }
+  };
+
+  var popup = document.getElementById("infoPopup");
     var content = document.getElementById("infoPopupContent");
     var files = {
       history: "info/history.txt",
@@ -105,12 +142,86 @@
   };
 
   window.closeInfo = function () {
-    var popup = document.getElementById("infoPopup");
+  
+  /* Sharing helpers available in both modern and legacy app modes. */
+  window.shareMoravianApp = function () {
+    var url = "https://ebenezergangmei.github.io/moravianDW/";
+    var payload = { title: "Moravian Daily Watchwords", text: "Read the Moravian Daily Watchwords.", url: url };
+    if (navigator.share) {
+      navigator.share(payload).catch(function () {});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(payload.text + "\n" + url), "_blank");
+    }
+  };
+
+  window.shareDailyWatchword = function () {
+    var entry = document.querySelector("#watchwordContent .entry");
+    if (!entry) {
+      window.alert("The Daily Text is not ready to share yet.");
+      return;
+    }
+    var lines = entry.querySelectorAll(".txt-line");
+    var parts = [];
+    var i;
+    for (i = 0; i < lines.length; i++) {
+      var line = (lines[i].textContent || "").replace(/^\s+|\s+$/g, "");
+      if (line) parts.push(line);
+    }
+    var message = parts.join("\n\n");
+    if (!message) {
+      window.alert("The Daily Text is not ready to share yet.");
+      return;
+    }
+    if (navigator.share) {
+      navigator.share({ title: "Moravian Daily Watchwords", text: message }).catch(function () {});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
+    }
+  };
+
+  var popup = document.getElementById("infoPopup");
     infoRequestNumber++;
     if (infoRequest && infoRequest.readyState !== 4) {
       try { infoRequest.abort(); } catch (ignore) {}
     }
     if (popup) popup.hidden = true;
+  };
+
+
+  /* Sharing helpers available in both modern and legacy app modes. */
+  window.shareMoravianApp = function () {
+    var url = "https://ebenezergangmei.github.io/moravianDW/";
+    var payload = { title: "Moravian Daily Watchwords", text: "Read the Moravian Daily Watchwords.", url: url };
+    if (navigator.share) {
+      navigator.share(payload).catch(function () {});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(payload.text + "\n" + url), "_blank");
+    }
+  };
+
+  window.shareDailyWatchword = function () {
+    var entry = document.querySelector("#watchwordContent .entry");
+    if (!entry) {
+      window.alert("The Daily Text is not ready to share yet.");
+      return;
+    }
+    var lines = entry.querySelectorAll(".txt-line");
+    var parts = [];
+    var i;
+    for (i = 0; i < lines.length; i++) {
+      var line = (lines[i].textContent || "").replace(/^\s+|\s+$/g, "");
+      if (line) parts.push(line);
+    }
+    var message = parts.join("\n\n");
+    if (!message) {
+      window.alert("The Daily Text is not ready to share yet.");
+      return;
+    }
+    if (navigator.share) {
+      navigator.share({ title: "Moravian Daily Watchwords", text: message }).catch(function () {});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
+    }
   };
 
   var popup = document.getElementById("infoPopup");

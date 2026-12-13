@@ -325,6 +325,18 @@
     updateButtons();
   }
   function goToday() {
+    var actualToday = new Date();
+    var actualYear = actualToday.getFullYear();
+    if (findFile(selectedLanguage, actualYear)) {
+      selectedYear = actualYear;
+      yearSelect.value = String(actualYear);
+      storageSet(KEY_YEAR, String(actualYear));
+      currentDate = new Date(actualYear, actualToday.getMonth(), actualToday.getDate());
+      calendarYear = actualYear;
+      calendarMonth = actualToday.getMonth();
+      loadSelectedFile();
+      return;
+    }
     currentDate = todayInYear(selectedYear);
     calendarYear = selectedYear;
     calendarMonth = currentDate.getMonth();
