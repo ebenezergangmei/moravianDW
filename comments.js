@@ -1,0 +1,189 @@
+/* Moravian Daily Watchwords — independent, additive comment module.
+   Does not alter app.js or the Watchword rendering logic. */
+(function () {
+  "use strict";
+
+  var config = window.MORAVIAN_COMMENTS_CONFIG || {};
+  var endpoint = String(config.endpoint || "").trim();
+  var notifyAddress = String(config.notificationEmail || "ebenezergangmei@gmail.com");
+  var root = document.getElementById("watchwordContent");
+  if (!root) return;
+
+  var widget = null;
+  var observer = null;
+
+  function getClientId() {
+    var key = "moravianCommentsClientId";
+    try {
+      var value = localStorage.getItem(key);
+      if (!value) {
+        value = (window.crypto && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : "mw-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+        localStorage.setItem(key, value);
+      }
+      return value;
+    } catch (e) {
+      return "session-" + Date.now().toString(36);
+    }
+  }
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (key) {
+      if (key === "className") node.className = attrs[key];
+      else if (key === "textContent") node.textContent = attrs[key];
+      else node.setAttribute(key, attrs[key]);
+    });
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function setStatus(message, kind) {
+    var status = widget && widget.querySelector(".mw-comment-status");
+    if (!status) return;
+    status.textContent = message;
+    status.setAttribute("data-kind", kind || "");
+  }
+
+  function selectedCategory() {
+    var checked = widget.querySelector('input[name="mw-category"]:checked');
+    return checked ? checked.value : "daily";
+  }
+
+  function createWidget() {
+    var box = el("section", { id: "mw-comments", "aria-labelledby": "mw-comments-heading" });
+    box.appendChild(el("h2", { id: "mw-comments-heading", className: "mw-comments-title" }, "Share Your Thoughts"));
+    box.appendChild(el("p", { className: "mw-comments-intro" },
+      "You are welcome to comment on today's Watchword, reflect on a Bible verse, or leave a general message."));
+
+    var form = el("form", { className: "mw-comment-form", novalidate: "novalidate" });
+    var choices = el("div", { className: "mw-comment-options", role: "group", "aria-label": "Comment type" });
+    [
+      ["daily", "Comment on today's Watchword"],
+      ["verse", "Comment on a specific Bible verse"],
+      ["general", "General comment or feedback"]
+    ].forEach(function (item, index) {
+      var label = el("label", { className: "mw-comment-option" });
+      var radio = el("input", { type: "radio", name: "mw-category", value: item[0] });
+      if (index === 0) radio.checked = true;
+      label.appendChild(radio);
+      label.appendChild(el("span", {}, item[1]));
+      choices.appendChild(label);
+    });
+    form.appendChild(choices);
+
+    var verseWrap = el("div", {});
+    verseWrap.hidden = true;
+    var verseLabel = el("label", { className: "mw-field-label", for: "mw-comment-verse" }, "Bible reference");
+    var verse = el("input", { id: "mw-comment-verse", type: "text", maxlength: "80", placeholder: "e.g. John 3:16" });
+    verseWrap.appendChild(verseLabel);
+    verseWrap.appendChild(verse);
+    form.appendChild(verseWrap);
+
+    var messageLabel = el("label", { className: "mw-field-label", for: "mw-comment-message" }, "Your message");
+    var message = el("textarea", { id: "mw-comment-message", maxlength: "1500", required: "required", placeholder: "Write your thoughts or comment here..." });
+    form.appendChild(messageLabel);
+    form.appendChild(message);
+
+    var hpWrap = el("div", { className: "mw-hp-wrap", "aria-hidden": "true" });
+    hpWrap.appendChild(el("label", { for: "mw-website" }, "Leave this field empty"));
+    hpWrap.appendChild(el("input", { id: "mw-website", name: "website", type: "text", tabindex: "-1", autocomplete: "off" }));
+    form.appendChild(hpWrap);
+
+    var submit = el("button", { type: "submit", className: "mw-comment-submit" }, "Send Comment");
+    form.appendChild(submit);
+    form.appendChild(el("p", { className: "mw-comment-status", role: "status", "aria-live": "polite" }));
+    form.appendChild(el("p", { className: "mw-comment-privacy" },
+      "No name, email address or account is required. Comments are sent privately to the site administrator for review and are not published automatically."));
+    box.appendChild(form);
+
+    form.addEventListener("change", function (event) {
+      if (event.target && event.target.name === "mw-category") {
+        verseWrap.hidden = selectedCategory() !== "verse";
+      }
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      submitComment(form, submit, message, verse, verseWrap, hpWrap);
+    });
+    box._formStartedAt = Date.now();
+    return box;
+  }
+
+  function submitComment(form, submit, message, verse, verseWrap, hpWrap) {
+    var text = String(message.value || "").trim();
+    var category = selectedCategory();
+    var reference = String(verse.value || "").trim();
+    var entry = root.querySelector(".entry");
+    var readingDate = entry ? (entry.getAttribute("data-reading-date") || "") : "";
+    var language = document.getElementById("language");
+    var languageName = language && language.options[language.selectedIndex]
+      ? language.options[language.selectedIndex].text
+      : "";
+
+    if (!endpoint || endpoint.indexOf("YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") !== -1) {
+      setStatus("The comment service has not been connected yet. Please try again later.", "error");
+      return;
+    }
+    if (!text) { setStatus("Please write a message before sending.", "error"); message.focus(); return; }
+    if (text.length > 1500) { setStatus("Please keep your message under 1,500 characters.", "error"); return; }
+    if (category === "verse" && !reference) { setStatus("Please enter the Bible reference.", "error"); verse.focus(); return; }
+    if (hpWrap.querySelector("input").value) { setStatus("Your submission could not be accepted.", "error"); return; }
+
+    var startedAt = widget && widget._formStartedAt ? widget._formStartedAt : Date.now();
+    var payload = new URLSearchParams({
+      category: category,
+      verse: category === "verse" ? reference : "",
+      message: text,
+      readingDate: category === "daily" ? readingDate : "",
+      language: languageName,
+      clientId: getClientId(),
+      startedAt: String(startedAt),
+      website: ""
+    });
+
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+    setStatus("Sending your message securely…", "");
+
+    fetch(endpoint, {
+      method: "POST",
+      mode: "no-cors",
+      redirect: "follow",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: payload.toString()
+    }).then(function () {
+      message.value = "";
+      verse.value = "";
+      setStatus("Thank you. Your message has been submitted for review.", "success");
+    }).catch(function () {
+      setStatus("We could not send your message. Please check your connection and try again.", "error");
+    }).then(function () {
+      submit.disabled = false;
+      submit.textContent = "Send Comment";
+      widget._formStartedAt = Date.now();
+    });
+  }
+
+  function syncWidget() {
+    var entry = root.querySelector(".entry");
+    if (!entry) {
+      if (widget && widget.parentNode) widget.parentNode.removeChild(widget);
+      widget = null;
+      return;
+    }
+    if (!widget) widget = createWidget();
+    if (widget.parentNode !== root || widget.previousElementSibling !== entry) {
+      if (widget.parentNode) widget.parentNode.removeChild(widget);
+      entry.insertAdjacentElement("afterend", widget);
+    }
+  }
+
+  if (window.MutationObserver) {
+    observer = new MutationObserver(syncWidget);
+    observer.observe(root, { childList: true, subtree: false });
+  }
+  syncWidget();
+}());
