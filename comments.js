@@ -75,8 +75,7 @@
     document.body.appendChild(responseFrame);
 
     window.addEventListener("message", function (event) {
-      if (!responseFrame ||
-          event.source !== responseFrame.contentWindow) return;
+   if (!responseFrame) return;
 
       var data = event.data;
 
