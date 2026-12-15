@@ -10,6 +10,7 @@
   if (!root) return;
 
   var widget = null;
+  var toggleButton = null;
   var observer = null;
 
   function getClientId() {
@@ -167,19 +168,57 @@
     });
   }
 
-  function syncWidget() {
-    var entry = root.querySelector(".entry");
-    if (!entry) {
-      if (widget && widget.parentNode) widget.parentNode.removeChild(widget);
-      widget = null;
-      return;
+
+function syncWidget() {
+  var entry = root.querySelector(".entry");
+
+  if (!entry) {
+    if (toggleButton && toggleButton.parentNode) {
+      toggleButton.remove();
     }
-    if (!widget) widget = createWidget();
-    if (widget.parentNode !== root || widget.previousElementSibling !== entry) {
-      if (widget.parentNode) widget.parentNode.removeChild(widget);
-      entry.insertAdjacentElement("afterend", widget);
+    if (widget && widget.parentNode) {
+      widget.remove();
     }
+    toggleButton = null;
+    widget = null;
+    return;
   }
+
+  if (!widget) {
+    widget = createWidget();
+    widget.hidden = true;
+  }
+
+  if (!toggleButton) {
+    toggleButton = el("button", {
+      type: "button",
+      id: "mw-comment-toggle",
+      "aria-expanded": "false"
+    }, "💬 Comment");
+
+    toggleButton.addEventListener("click", function () {
+      widget.hidden = !widget.hidden;
+      toggleButton.textContent = widget.hidden
+        ? "💬 Comment"
+        : "Close Comments";
+      toggleButton.setAttribute(
+        "aria-expanded",
+        String(!widget.hidden)
+      );
+    });
+  }
+
+  if (toggleButton.parentNode !== root ||
+      toggleButton.previousElementSibling !== entry) {
+    entry.insertAdjacentElement("afterend", toggleButton);
+  }
+
+  if (widget.parentNode !== root ||
+      widget.previousElementSibling !== toggleButton) {
+    toggleButton.insertAdjacentElement("afterend", widget);
+  }
+}
+
 
   if (window.MutationObserver) {
     observer = new MutationObserver(syncWidget);
