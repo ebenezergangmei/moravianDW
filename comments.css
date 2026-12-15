@@ -59,6 +59,11 @@
   background: #19382b;
 }
 
+#mw-comment-toggle {
+  margin-top: 45px;
+  margin-bottom: 0;
+}
+
 #mw-comments[hidden] {
   display: none !important;
 }
