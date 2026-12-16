@@ -1,4 +1,6 @@
+
 /* Moravian Daily Watchwords — additive comment module */
+
 #mw-comments {
   box-sizing: border-box;
   width: 100%;
@@ -10,41 +12,120 @@
   color: #202938;
   font: inherit;
 }
-#mw-comments * { box-sizing: border-box; }
-#mw-comments .mw-comments-title { margin: 0 0 6px; font-size: 1.15rem; }
-#mw-comments .mw-comments-intro { margin: 0 0 16px; color: #596579; font-size: .92rem; line-height: 1.5; }
-#mw-comments .mw-comment-options { display: grid; gap: 9px; margin: 0 0 14px; }
-#mw-comments .mw-comment-option { display: flex; align-items: flex-start; gap: 9px; font-size: .94rem; }
-#mw-comments label.mw-field-label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: .9rem; }
-#mw-comments textarea, #mw-comments input[type="text"] {
-  display: block; width: 100%; min-height: 42px; padding: 10px 11px;
-  border: 1px solid #c8cfda; border-radius: 8px; background: #fff;
-  color: #202938; font: inherit; font-size: .95rem;
-}
-#mw-comments textarea { min-height: 112px; resize: vertical; }
-#mw-comments .mw-comment-submit {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 42px; margin-top: 12px; padding: 9px 18px;
-  border: 0; border-radius: 8px; background: #244b3a; color: #fff;
-  font: inherit; font-weight: 600; cursor: pointer;
-}
-#mw-comments .mw-comment-submit:disabled { opacity: .6; cursor: wait; }
-#mw-comments .mw-comment-status { min-height: 1.4em; margin: 10px 0 0; font-size: .9rem; line-height: 1.45; }
-#mw-comments .mw-comment-status[data-kind="error"] { color: #a12626; }
-#mw-comments .mw-comment-status[data-kind="success"] { color: #23623b; }
-#mw-comments .mw-comment-privacy { margin: 10px 0 0; color: #697386; font-size: .8rem; line-height: 1.45; }
-#mw-comments .mw-hp-wrap {
-  position: absolute !important; left: -10000px !important; top: auto !important;
-  width: 1px !important; height: 1px !important; overflow: hidden !important;
-}
-@media (max-width: 480px) {
-  #mw-comments { margin-top: 18px; padding: 14px; border-radius: 10px; }
-  #mw-comments .mw-comment-submit { width: 100%; }
+
+#mw-comments * {
+  box-sizing: border-box;
 }
 
+#mw-comments .mw-comments-title {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+#mw-comments .mw-comments-intro {
+  margin: 0 0 16px;
+  color: #596579;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+#mw-comments .mw-comment-options {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 14px;
+}
+
+#mw-comments .mw-comment-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: .94rem;
+}
+
+#mw-comments label.mw-field-label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+#mw-comments textarea,
+#mw-comments input[type="text"] {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 11px;
+  border: 1px solid #c8cfda;
+  border-radius: 8px;
+  background: #fff;
+  color: #202938;
+  font: inherit;
+  font-size: .95rem;
+}
+
+#mw-comments textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+#mw-comments .mw-comment-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 12px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #244b3a;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#mw-comments .mw-comment-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#mw-comments .mw-comment-status {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+#mw-comments .mw-comment-status[data-kind="error"] {
+  color: #a12626;
+}
+
+#mw-comments .mw-comment-status[data-kind="success"] {
+  color: #23623b;
+}
+
+#mw-comments .mw-comment-privacy {
+  margin: 10px 0 0;
+  color: #697386;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+#mw-comments .mw-hp-wrap {
+  position: absolute !important;
+  left: -10000px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* Comment toggle button — single positioning rule */
 #mw-comment-toggle {
-  display: inline-block;
-  margin: 18px 0;
+  display: block;
+  position: relative;
+  top: 40px;
+  margin: 0 auto 40px;
   padding: 10px 22px;
   border: none;
   border-radius: 8px;
@@ -59,21 +140,19 @@
   background: #19382b;
 }
 
-#mw-comment-toggle {
-  display: block;
-  position: relative;
-  top: 20px;
-  margin: 0 auto 20px;
-  padding: 10px 22px;
-  border: none;
-  border-radius: 8px;
-  background: #244b3a;
-  color: white;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
+/* Hide comment form until the button is clicked */
 #mw-comments[hidden] {
   display: none !important;
+}
+
+@media (max-width: 480px) {
+  #mw-comments {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  #mw-comments .mw-comment-submit {
+    width: 100%;
+  }
 }
